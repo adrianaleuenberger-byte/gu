@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Implementierung
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** GitHub Actions runs bleiben «Queued»; automatische Prüfung von T1–T6 ist noch nicht bestätigt. GitHub Pages muss für Deployment auf «GitHub Actions» konfiguriert sein.
+- **Aktiver Blocker:** GitHub Actions runs bleiben «Queued»; Tests und Produktionsbuild sind noch nicht bestätigt. GitHub Pages muss für Deployment auf «GitHub Actions» konfiguriert sein.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0–T6 sind umgesetzt. T6 ergänzt `src/domain/catalog.ts` mit BKP-Hauptgruppen 0–9, `src/persistence/catalogStore.ts` für browserlokalen Stamm, sowie `src/importExport/bkpWorkbook.ts` für `.xlsx` Import/Export und Fehler-Vorschau. Import bietet parse/preview; Store unterstützt replace/merge nach BKP-Nummer und schützt vor doppelten Nummern. Der integrierte Starterstamm enthält nur BKP-Hauptgruppen; ein detaillierter Firmenstamm kann per Excel eingelesen werden. Unit-Tests für Roundtrip, Fehlerzeilen, Default und Merge sind ergänzt, CI-Ausführung ausstehend. Nächster Schritt T7: Projektübersicht und BKP-Kostenmatrix im UI verdrahten.
+Spezifikation ist freigegeben. T0–T7 sind umgesetzt. T7 hat `src/App.tsx` mit Projektübersicht, lokaler Projektdatei öffnen/speichern, fünf Recents, neuer Projektvorlage, BKP-Stamm-Dialog und Metadatenansicht verdrahtet. `CostMatrix` zeigt KV, vier Offerten, Annahme, bezahlte/unbezahlte Rechnungen, offenen Betrag, KV-Differenz, Summen und Abgerechnet; leere BKPs sind standardmässig ausgeblendet und «Alle BKP anzeigen» blendet sie ein. Tests für App-Dashboard und Geldbetragseingabe hinzugefügt. Nächster Schritt T8: Kunden-Auftragsbetrag und Akonto-/Schlussrechnungen in Projektmodell und UI ergänzen. CI ist weiterhin nicht ausgeführt.
 
 ## Aufgaben-Checkliste
 
@@ -20,7 +20,7 @@ Spezifikation ist freigegeben. T0–T6 sind umgesetzt. T6 ergänzt `src/domain/c
 - [x] **T4:** Dateiauswahl, Speichern, Browserberechtigungen, Konflikterkennung und Fallback für nicht unterstützte Browser umsetzen. (API und Download-Fallback umgesetzt; Tests geschrieben, CI-Ausführung noch ausstehend.)
 - [x] **T5:** Fünf zuletzt geöffnete Projektdateien browserlokal persistieren, erneut öffnen und Einträge entfernen. (IndexedDB und Tests umgesetzt; CI-Ausführung noch ausstehend.)
 - [x] **T6:** BKP-Stammverwaltung mit Excel-Import/-Export, Vorschau und Validierung umsetzen. (Datenlayer, Workbook-Konvertierung und Tests umgesetzt; CI-Ausführung noch ausstehend.)
-- [ ] **T7:** Projektübersicht und BKP-Kostenmatrix mit Filtern, Ein-/Ausblenden, Bearbeitung und Summen umsetzen.
+- [x] **T7:** Projektübersicht und BKP-Kostenmatrix mit Filtern, Ein-/Ausblenden, Bearbeitung und Summen umsetzen. (UI und Tests umgesetzt; CI-Ausführung noch ausstehend.)
 - [ ] **T8:** Kunden-Auftragsbetrag sowie Akonto-/Schlussrechnungen und Fakturierungsdifferenz umsetzen.
 - [ ] **T9:** PDF-Anhänge pro BKP/projektweit, einzelnes Öffnen und Sammel-ZIP implementieren.
 - [ ] **T10:** Fehler-/Konfliktzustände, Datenschutz-/Bedienhinweise und README vervollständigen.
