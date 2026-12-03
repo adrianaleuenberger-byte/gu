@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import JSZip from 'jszip';
+import { createPdfBundle } from '../persistence/pdfBundle';
 import type { ProjectBkp } from '../domain/models';
 import type { ProjectAttachmentData } from '../persistence/projectArchive';
 
@@ -18,10 +18,6 @@ function hasPdfHeader(bytes: Uint8Array): boolean {
   return new TextDecoder().decode(bytes.slice(0, 1024)).includes('%PDF-');
 }
 
-function safePathPart(value: string): string {
-  return value.trim().replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_') || 'Anhang';
-}
-
 function downloadBlob(blob: Blob, fileName: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -29,21 +25,6 @@ function downloadBlob(blob: Blob, fileName: string): void {
   link.download = fileName;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export async function createPdfBundle(attachments: readonly ProjectAttachmentData[]): Promise<Blob> {
-  const zip = new JSZip();
-  const usedPaths = new Set<string>();
-  for (const attachment of attachments) {
-    const group = attachment.bkpNumber ? `BKP_${safePathPart(attachment.bkpNumber)}` : 'Projekt';
-    const baseName = safePathPart(attachment.fileName.replace(/\.pdf$/i, ''));
-    let path = `${group}/${baseName}.pdf`;
-    let index = 2;
-    while (usedPaths.has(path)) path = `${group}/${baseName}_${index++}.pdf`;
-    usedPaths.add(path);
-    zip.file(path, attachment.bytes);
-  }
-  return zip.generateAsync({ type: 'blob', mimeType: 'application/zip' });
 }
 
 export default function AttachmentManager({ bkpItems, attachments, onChange, onError }: AttachmentManagerProps) {
