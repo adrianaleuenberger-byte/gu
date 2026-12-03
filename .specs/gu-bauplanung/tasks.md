@@ -1,12 +1,12 @@
 # Ausführungsstand: GU-Bauprojektplanung
 
 ## Status
-- **Aktuelle Phase:** Implementierung
+- **Aktuelle Phase:** Validierung / GitHub-Actions-Freigabe
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** GitHub Actions Workflow run #1 ist weiterhin «Queued»; keine Lint-/Test-/Build-Ergebnisse verfügbar. GitHub Pages muss für Deployment auf «GitHub Actions» konfiguriert sein.
+- **Aktiver Blocker:** Workflow run #1 ist im GitHub-Actions-Tab weiterhin «Queued»; automatische Tests, Linting und Build konnten nicht ausgeführt/verifiziert werden. Pages-Quelle ist nicht durch diese API konfigurierbar und muss in den Repository-Einstellungen auf «GitHub Actions» gesetzt sein.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0–T9 sind umgesetzt. T9 hat `src/components/AttachmentManager.tsx` ergänzt: PDF-Anhänge pro BKP und projektweit, lokales Öffnen in neuem Tab, Entfernen, Validierung und ZIP-Sammeldownload mit kollisionssicheren Pfaden. App hält Attachments im Projektzustand und `projectArchive.ts` bettet sie beim Speichern ein. Bundle-Test prüft Gruppierung und kollidierende Namen. Nächster Schritt T10: Datenschutz-/Bedienhinweise, README und Fehler-/Konfliktzustände vervollständigen. Danach T11-Validierung. Wichtig: Der öffentliche Actions-Bereich zeigt nur den ersten Workflow-Lauf als queued; neue API-Pushes haben keine weiteren Runs ausgelöst, deshalb ist echte CI-Validierung derzeit nicht möglich.
+Spezifikation ist freigegeben. T0–T10 sind implementiert. Die Spezifikation wurde an die tatsächliche Rappen-Speicherung und den kleinen BKP-Starterstamm angepasst. README beschreibt lokale Datenhaltung, Projektdateiformat, Konkurrenzbearbeitung, Fallback und Deployment. Die Anwendung ist auf `main`; Projektdateien/PDFs werden nicht an App-Server gesendet. Nächster Schritt T11: GitHub Actions manuell starten bzw. Freigabe/Aktivierung sicherstellen, Pages-Quelle `GitHub Actions` setzen, Tests/Lint/Build ausführen und allfällige Fehler korrigieren. Danach mindestens Chrome- und Edge-Manuelltest. Keine Tests als grün ausgeben, bis Run erfolgreich ist.
 
 ## Aufgaben-Checkliste
 
@@ -23,7 +23,7 @@ Spezifikation ist freigegeben. T0–T9 sind umgesetzt. T9 hat `src/components/At
 - [x] **T7:** Projektübersicht und BKP-Kostenmatrix mit Filtern, Ein-/Ausblenden, Bearbeitung und Summen umsetzen. (UI und Tests umgesetzt; CI-Ausführung ausstehend.)
 - [x] **T8:** Kunden-Auftragsbetrag sowie Akonto-/Schlussrechnungen und Fakturierungsdifferenz umsetzen. (UI und Tests umgesetzt; CI-Ausführung ausstehend.)
 - [x] **T9:** PDF-Anhänge pro BKP/projektweit, einzelnes Öffnen und Sammel-ZIP implementieren. (UI und Bundle-Test umgesetzt; CI-Ausführung ausstehend.)
-- [ ] **T10:** Fehler-/Konfliktzustände, Datenschutz-/Bedienhinweise und README vervollständigen.
+- [x] **T10:** Fehler-/Konfliktzustände, Datenschutz-/Bedienhinweise und README vervollständigen.
 - [ ] **T11:** Tests, Linting, Produktionsbuild und manuelle Chrome-/Edge-Checks ausführen; Befunde korrigieren.
 
 ## Checkpoint-Regel
