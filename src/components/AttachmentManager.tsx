@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import JSZip from 'jszip';
 import type { ProjectBkp } from '../domain/models';
 import type { ProjectAttachmentData } from '../persistence/projectArchive';
@@ -46,6 +47,8 @@ export async function createPdfBundle(attachments: readonly ProjectAttachmentDat
 }
 
 export default function AttachmentManager({ bkpItems, attachments, onChange, onError }: AttachmentManagerProps) {
+  const [targetBkp, setTargetBkp] = useState('');
+
   const addFiles = async (files: FileList | null, bkpNumber?: string) => {
     if (!files?.length) return;
     try {
@@ -65,18 +68,16 @@ export default function AttachmentManager({ bkpItems, attachments, onChange, onE
 
   const openPdf = (attachment: ProjectAttachmentData) => {
     const url = URL.createObjectURL(new Blob([attachment.bytes], { type: 'application/pdf' }));
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    const opened = window.open(url, '_blank');
     if (!opened) onError('Das PDF-Fenster wurde blockiert. Erlaube Pop-ups für diese Anwendung.');
+    else opened.opener = null;
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   const downloadAll = async () => {
     if (!attachments.length) return;
-    try {
-      downloadBlob(await createPdfBundle(attachments), 'Projekt-PDFs.zip');
-    } catch {
-      onError('Die PDF-Sammeldatei konnte nicht erstellt werden.');
-    }
+    try { downloadBlob(await createPdfBundle(attachments), 'Projekt-PDFs.zip'); }
+    catch { onError('Die PDF-Sammeldatei konnte nicht erstellt werden.'); }
   };
 
   const removeAttachment = (id: string) => {
@@ -95,6 +96,7 @@ export default function AttachmentManager({ bkpItems, attachments, onChange, onE
   return (
     <section className="panel attachments-panel" aria-labelledby="attachments-heading">
       <div className="panel-heading"><div><p className="eyebrow">Projektunterlagen</p><h2 id="attachments-heading">PDF-Anhänge</h2></div><button className="button button-secondary" type="button" disabled={!attachments.length} onClick={() => void downloadAll()}>Alle PDFs als ZIP herunterladen</button></div>
+      <div className="attachment-toolbar"><label className="visually-label">BKP für Anhang<select value={targetBkp} onChange={(event) => setTargetBkp(event.target.value)}><option value="">BKP auswählen …</option>{[...bkpItems].sort((a, b) => a.bkpNumber.localeCompare(b.bkpNumber, 'de-CH', { numeric: true })).map((item) => <option key={item.bkpNumber} value={item.bkpNumber}>{item.bkpNumber} · {item.description}</option>)}</select></label><label className={`button button-small button-secondary file-pick-label ${!targetBkp ? 'disabled-label' : ''}`}>+ PDF an BKP anhängen<input className="visually-hidden" type="file" accept="application/pdf,.pdf" multiple disabled={!targetBkp} onChange={(event) => { void addFiles(event.target.files, targetBkp); event.currentTarget.value = ''; }} /></label></div>
       <div className="attachment-group project-attachment-group"><div className="attachment-group-heading"><strong>Projektweite Dokumente</strong><label className="button button-small button-secondary file-pick-label">+ PDF hinzufügen<input className="visually-hidden" type="file" accept="application/pdf,.pdf" multiple onChange={(event) => { void addFiles(event.target.files); event.currentTarget.value = ''; }} /></label></div>{renderAttachmentList(projectAttachments)}</div>
       {bkpItems.filter((item) => attachments.some((attachment) => attachment.bkpNumber === item.bkpNumber) || item.forceVisible).map((item) => {
         const itemAttachments = attachments.filter((attachment) => attachment.bkpNumber === item.bkpNumber);
