@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import CostMatrix from './components/CostMatrix';
+import CustomerBilling from './components/CustomerBilling';
 import CatalogManager from './components/CatalogManager';
 import { createEmptyProject } from './domain/projectFactory';
-import { formatChf } from './domain/money';
 import type { BkpCatalogEntry, ProjectData } from './domain/models';
 import { createProjectArchive, readProjectArchive, type ProjectAttachmentData } from './persistence/projectArchive';
 import {
@@ -238,9 +238,7 @@ function App() {
             <button className="button" type="button" onClick={() => void saveCurrentProject()}>Speichern</button>
             <button className="button button-secondary" type="button" onClick={leaveProject}>Zur Übersicht</button>
           </div>
-        ) : (
-          <span className="local-badge"><span className="status-dot" />Lokale Projektdateien</span>
-        )}
+        ) : <span className="local-badge"><span className="status-dot" />Lokale Projektdateien</span>}
       </header>
 
       {error && <div className="error-banner" role="alert">{error}<button type="button" onClick={() => setError('')} aria-label="Meldung schliessen">✕</button></div>}
@@ -248,25 +246,17 @@ function App() {
 
       {!project ? (
         <>
-          <section className="welcome-card dashboard-hero">
-            <div className="welcome-copy">
-              <p className="eyebrow">Bauprojekte im Überblick</p>
-              <h2>Planen. Überwachen. Abrechnen.</h2>
-              <p className="intro-copy">Projektdaten und PDFs bleiben in lokalen Projektdateien auf deinem Gerät oder geteilten Laufwerk. Es werden keine Projektdaten in die Cloud hochgeladen.</p>
-              <div className="button-row hero-actions">
-                <button className="button" type="button" onClick={() => void openFromPicker()}>Projekt öffnen</button>
-                <button className="button button-secondary" type="button" onClick={() => setShowNewProject(true)}>Neues Projekt</button>
-                <button className="button button-quiet" type="button" onClick={() => setShowCatalog(true)}>BKP-Stamm</button>
-              </div>
-            </div>
-          </section>
+          <section className="welcome-card dashboard-hero"><div className="welcome-copy">
+            <p className="eyebrow">Bauprojekte im Überblick</p><h2>Planen. Überwachen. Abrechnen.</h2>
+            <p className="intro-copy">Projektdaten und PDFs bleiben in lokalen Projektdateien auf deinem Gerät oder geteilten Laufwerk. Es werden keine Projektdaten in die Cloud hochgeladen.</p>
+            <div className="button-row hero-actions"><button className="button" type="button" onClick={() => void openFromPicker()}>Projekt öffnen</button><button className="button button-secondary" type="button" onClick={() => setShowNewProject(true)}>Neues Projekt</button><button className="button button-quiet" type="button" onClick={() => setShowCatalog(true)}>BKP-Stamm</button></div>
+          </div></section>
 
           <section className="panel recent-panel" aria-labelledby="recent-heading">
             <div className="panel-heading"><div><p className="eyebrow">Schnellzugriff</p><h2 id="recent-heading">Zuletzt geöffnet</h2></div><span className="muted">Maximal 5 · nur in diesem Browser</span></div>
             {recentProjects.length ? <div className="recent-list">{recentProjects.map((entry) => (
               <article className="recent-item" key={entry.id}>
-                <div className="recent-file-icon" aria-hidden="true">GU</div>
-                <div className="recent-info"><strong>{entry.projectName}</strong><span>{entry.fileName}</span></div>
+                <div className="recent-file-icon" aria-hidden="true">GU</div><div className="recent-info"><strong>{entry.projectName}</strong><span>{entry.fileName}</span></div>
                 <time>{new Intl.DateTimeFormat('de-CH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.lastOpenedAt))}</time>
                 <button className="button button-small" type="button" onClick={() => void openRecent(entry.id)}>Öffnen</button>
                 <button className="icon-button" type="button" aria-label={`${entry.projectName} aus der Merkliste entfernen`} onClick={() => void deleteRecent(entry.id)}>✕</button>
@@ -290,6 +280,7 @@ function App() {
 
           <div className="section-actions"><div><p className="eyebrow">Projektkosten</p><p className="muted">Alle Beträge werden inklusive MWST erfasst.</p></div><button className="button button-secondary" type="button" onClick={addMissingBkpRows}>BKP aus Stamm ergänzen</button></div>
           <CostMatrix items={project.bkpItems} onChange={updateBkpItems} />
+          <CustomerBilling contractCents={project.customerContractCents} invoices={project.customerInvoices} onChange={(customerContractCents, customerInvoices) => updateProject({ customerContractCents, customerInvoices })} />
           <footer className="app-footer"><span>{fileName}</span><span>{dirty ? 'Ungespeicherte Änderungen' : 'Gespeichert · lokale Datei'}</span></footer>
         </>
       )}
