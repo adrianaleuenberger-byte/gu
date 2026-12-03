@@ -1,16 +1,12 @@
 # Ausführungsstand: GU-Bauprojektplanung
 
 ## Status
-- **Aktuelle Phase:** Validierung / erneuter Testlauf
+- **Aktuelle Phase:** Validierung / erneuter Build
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Noch kein erneuter erfolgreicher Lint/Test/Build-Lauf nach den neuesten Testkorrekturen.
+- **Aktiver Blocker:** Noch kein erneuter Build nach dem ArrayBuffer-Fix.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Der vom Auftraggeber gesendete Vitest-Log meldete drei Ursachen. Korrekturen liegen auf `main` (Commit `487a6fd`):
-1. Excel-Test verwendete Header `Code`/`Name`, die der Import absichtlich als gültige Aliase akzeptiert; der Negativtest nutzt nun nicht unterstützte Header.
-2. Recent-Projects-Test speicherte Methoden-haltige Mock-Handles in fake-indexeddb und löste `DataCloneError` aus; Test verwendet nun einen serialisierbaren Handle-Platzhalter (nur `name`).
-3. React-Tests verwendeten kein explizites Cleanup, wodurch mehrere Renderings im selben Testfile kollidierten; `afterEach(cleanup)` ergänzt. CHF-Test akzeptiert Schweizer Apostroph-Varianten.
-Bitte Workflow erneut ausführen. Nächster Schritt: Resultate prüfen und weitere echte Fehler beheben. T11 bleibt offen, bis Lint, sämtliche Tests und Build grün sind; danach Browserprüfung Chrome/Edge.
+Der Build-Log zeigte TS2322 für TypedArray-Instanzen, die direkt an `Blob` übergeben wurden. In Commit `93ad570` wurde `src/persistence/blobUtils.ts` mit `toArrayBuffer()` ergänzt. Die Funktion kopiert die Bytes in einen neu angelegten `ArrayBuffer`, anschliessend verwenden sowohl `AttachmentManager` (PDF-Vorschau) als auch `CatalogManager` (Excel-Export) diesen sicheren Blob-Part. Ein Unit-Test deckt den Copy-/Subarray-Fall ab. T11 bleibt offen, bis der Workflow erneut erfolgreich durch Tests, Lint und Build gelaufen ist und Chrome/Edge manuell geprüft wurden. Die Actions-API-Pushes lösen nicht zuverlässig einen neuen Run aus; bei Bedarf den Workflow manuell mit «Run workflow» starten.
 
 ## Aufgaben-Checkliste
 
