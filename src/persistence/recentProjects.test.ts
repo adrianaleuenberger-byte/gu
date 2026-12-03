@@ -19,6 +19,7 @@ describe('Zuletzt geöffnete Projekte', () => {
   it('merkt sich höchstens die fünf zuletzt geöffneten Projektdateien', async () => {
     for (let index = 1; index <= 6; index += 1) {
       await rememberProjectFile(makeHandle(`Projekt-${index}.gu-projekt`), `p-${index}`, `Projekt ${index}`);
+      await new Promise((resolve) => setTimeout(resolve, 2));
     }
 
     const recent = await listRecentProjects();
@@ -38,7 +39,8 @@ describe('Zuletzt geöffnete Projekte', () => {
 
   it('entfernt einen Eintrag aus der Liste', async () => {
     const [entry] = await rememberProjectFile(makeHandle('Entfernen.gu-projekt'), 'p-1', 'Entfernen');
-    await removeRecentProject(entry!.id);
+    if (!entry) throw new Error('Erwarteter Merkliste-Eintrag fehlt.');
+    await removeRecentProject(entry.id);
     expect(await listRecentProjects()).toEqual([]);
   });
 });
