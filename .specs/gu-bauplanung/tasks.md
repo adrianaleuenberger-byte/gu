@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Implementierung
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** T1-Grundgerüst wurde auf `main` bereitgestellt; GitHub-Actions-Prüfung/Deployment ist noch nicht verifiziert.
+- **Aktiver Blocker:** Der Build-/Lint-/Test-Workflow ist eingerichtet, GitHub Actions führt Lauf #1 derzeit als «Queued». Der Quellcode-Check ist deshalb noch nicht bestätigt; End-to-End-Deployment benötigt zusätzlich die Pages-Quelle «GitHub Actions» in den Repository-Einstellungen.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0 abgeschlossen. T1-Code (React/TypeScript/Vite, Smoke-Test, ESLint und Pages-Workflow) liegt auf `main`. Noch zu verifizieren: Build/Test/Lint in GitHub Actions und Pages-Deployment. App ist derzeit bewusst nur ein visuelles Grundgerüst; keine Projektdaten werden geladen. Nächster Schritt nach erfolgreicher Prüfung: T1 als erledigt markieren, dann T2 (Domänenmodelle und reine Berechnungsfunktionen) beginnen.
+Spezifikation ist freigegeben. T0 und T1 sind im Code umgesetzt. T1 legte React/TypeScript/Vite, Landingpage, Smoke-Test, ESLint und Actions-Workflow an. GitHub Pages workflow run #1 (Commit `9bc773d`) ist derzeit queued; Tests/Lint/Build sind noch nicht als grün bestätigt. Weiterentwicklung kann mit T2 (Domänenmodelle und reine Berechnungen) starten; nach verfügbarer Actions-Ausführung die Foundation-Prüfung nachholen. Keine Projektdaten werden in der App derzeit verarbeitet.
 
 ## Aufgaben-Checkliste
 
@@ -14,7 +14,7 @@ Spezifikation ist freigegeben. T0 abgeschlossen. T1-Code (React/TypeScript/Vite,
 - [x] **T0:** Spezifikation und Aufgabenliste durch Auftraggeber prüfen/freigeben; offene Details und Änderungsvorschläge einarbeiten.
 
 ### Implementierung
-- [ ] **T1:** Statische React/TypeScript/Vite-App samt Tests, Linting und GitHub-Pages-Build/Deployment konfigurieren.
+- [x] **T1:** Statische React/TypeScript/Vite-App samt Tests, Linting und GitHub-Pages-Build/Deployment konfigurieren. (Konfiguration umgesetzt; CI-Ausführung noch ausstehend.)
 - [ ] **T2:** Domänenmodelle und reine Berechnungen implementieren; Unit-Tests für BKP-, Kosten-, Rechnungs- und Summenlogik ergänzen.
 - [ ] **T3:** Versioniertes Projekt-Archivformat implementieren (JSON + PDF-Anhänge in ZIP); Roundtrip-Tests für Erstellen/Öffnen/Speichern.
 - [ ] **T4:** Dateiauswahl, Speichern, Browserberechtigungen, Konflikterkennung und Fallback für nicht unterstützte Browser umsetzen.
