@@ -1,12 +1,27 @@
 # GU Bauplanung
 
-Statische Browser-App zur Planung und Überwachung von GU-/TU-Bauprojekten.
+Browser-Anwendung zur Planung und Überwachung von GU-/TU-Bauprojekten. Sie wird als statische Website über GitHub Pages ausgeliefert. Auf den Geschäftscomputern muss kein Node.js installiert werden; Node.js wird nur beim Entwickeln und beim Build in GitHub Actions verwendet.
 
-## Datenschutz und Dateien
-Die veröffentlichte App lädt nur die statischen Programmdateien. Projekt- und PDF-Inhalte sollen lokal in Projektdateien liegen und werden nicht an GitHub oder einen App-Server gesendet. Die Anwendung ist noch im Aufbau; Dateiverwaltung und Projektfunktionen sind noch nicht implementiert.
+## Datenhaltung und Datenschutz
+
+- Die App hat kein Backend, keine Anmeldung und keine Telemetrie.
+- Projektdateien und PDFs werden nicht an GitHub oder einen App-Server übertragen.
+- Ein Projekt wird als einzelne `.gu-projekt`-Datei gespeichert. Technisch ist sie ein ZIP-Archiv mit versioniertem JSON-Manifest und PDF-Anhängen.
+- Öffnen und Speichern erfolgen nach ausdrücklicher Dateiauswahl/-freigabe im Browser. Unterstützte Chromium-Browser können lokale Dateien und zugängliche Netzwerk-/Laufwerksdateien verwenden. Ohne File System Access API kann die App über Datei-Upload öffnen und eine aktualisierte Kopie herunterladen.
+- Pro Projektdatei soll nur eine Person gleichzeitig Änderungen speichern. Vor dem Speichern prüft die App die Datei auf Änderungen seit dem Öffnen und verhindert bei erkanntem Konflikt das stille Überschreiben. Das ist keine netzwerkweite Dateisperre.
+- Die Liste der fünf zuletzt geöffneten Dateien ist in IndexedDB des jeweiligen Browserprofils gespeichert. Sie wird nicht zwischen Geräten synchronisiert. Browserdaten zu löschen entfernt die Merkliste, nicht die Projektdateien.
+
+## BKP-Stamm
+
+Beim ersten Start sind die BKP-Hauptgruppen 0–9 als editierbarer Starterstamm vorhanden. Detaillierte BKP-Kataloge können aus Excel importiert werden. Die App liest die erste Tabellenblatt-Seite mit den Spalten `Nummer` und `Bezeichnung`; beim Import gibt es eine Vorschau, und fehlerhafte Zeilen werden nicht übernommen. Export erstellt `BKP-Stamm.xlsx`. Der BKP-Stamm liegt lokal im Browserprofil; für mehrere Computer den Stamm je Gerät importieren oder dieselbe Excel-Datei verwenden. Projektdateien enthalten ihren BKP-Snapshot.
+
+Die eingebauten Bezeichnungen der BKP-Hauptgruppen basieren auf dem öffentlich sichtbaren CRB-Auszug BKP 2017; der detaillierte Normkatalog ist nicht mitgeliefert. Für den vollständigen Firmenkatalog bitte die vorhandene/lizenzierte Excel-Datei importieren.
+
+## Geldbeträge
+
+Beträge werden inklusive MWST eingegeben. Die Anwendung zerlegt oder berechnet keine MWST. Intern werden CHF-Beträge in ganzen Rappen gerechnet; die Anzeige ist in CHF.
 
 ## Entwicklung
-Node.js wird nur zum Entwickeln und Erstellen der App benötigt, nicht auf den Geschäftscomputern, auf denen die fertige Website im Browser läuft.
 
 ```sh
 npm install
@@ -22,4 +37,5 @@ npm run build
 ```
 
 ## GitHub Pages
-Die GitHub-Actions-Workflowdatei baut die statische Website und veröffentlicht sie bei Pushes auf `main`. In den Repository-Einstellungen muss unter **Settings → Pages → Build and deployment → Source** die Quelle **GitHub Actions** gewählt sein. Die Vite-Basis ist auf das Repository `/gu/` eingestellt.
+
+Der Workflow `.github/workflows/deploy.yml` prüft den Code und baut die statische Website. In den Repository-Einstellungen muss unter **Settings → Pages → Build and deployment → Source** die Quelle **GitHub Actions** gewählt sein. Die Vite-Basis ist auf das Repository `/gu/` eingestellt. Die Code-Website selbst ist öffentlich erreichbar; die lokalen Projektinhalte werden davon getrennt in den Projektdateien gehalten.

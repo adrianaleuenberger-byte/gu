@@ -18,7 +18,9 @@ describe('Kundenabrechnung', () => {
 
   it('fügt eine weitere Akontorechnung hinzu', () => {
     const onChange = vi.fn();
-    render(<CustomerBilling contractCents={1_000_000} invoices={[invoices[0]!]} onChange={onChange} />);
+    const firstInvoice = invoices[0];
+    if (!firstInvoice) throw new Error('Test-Rechnung fehlt.');
+    render(<CustomerBilling contractCents={1_000_000} invoices={[firstInvoice]} onChange={onChange} />);
     fireEvent.click(screen.getByRole('button', { name: '+ Akonto 2' }));
     expect(onChange).toHaveBeenCalledWith(1_000_000, expect.arrayContaining([
       expect.objectContaining({ kind: 'akonto', amountCents: 0 }),
