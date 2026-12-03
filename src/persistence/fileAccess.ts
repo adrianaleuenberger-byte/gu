@@ -8,6 +8,7 @@ export interface ProjectFileHandle {
   readonly name: string;
   getFile(): Promise<File>;
   createWritable(): Promise<WritableProjectFile>;
+  isSameEntry?: (other: ProjectFileHandle) => Promise<boolean>;
   queryPermission?: (options: { mode: 'read' | 'readwrite' }) => Promise<PermissionState>;
   requestPermission?: (options: { mode: 'read' | 'readwrite' }) => Promise<PermissionState>;
 }
@@ -60,7 +61,7 @@ function pickerWindow(): FilePickerWindow | null {
 }
 
 function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError';
+  return typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === 'AbortError';
 }
 
 export function isNativeFileAccessSupported(): boolean {
