@@ -13,7 +13,7 @@ Browser-Anwendung zur Planung und Überwachung von GU-/TU-Bauprojekten. Sie wird
 
 ## BKP-Stamm
 
-Beim ersten Start sind die BKP-Hauptgruppen 0–9 als editierbarer Starterstamm vorhanden. Detaillierte BKP-Kataloge können aus Excel importiert werden. Die App liest die erste Tabellenblatt-Seite mit den Spalten `Nummer` und `Bezeichnung`; beim Import gibt es eine Vorschau, und fehlerhafte Zeilen werden nicht übernommen. Export erstellt `BKP-Stamm.xlsx`. Der BKP-Stamm liegt lokal im Browserprofil; für mehrere Computer den Stamm je Gerät importieren oder dieselbe Excel-Datei verwenden. Projektdateien enthalten ihren BKP-Snapshot.
+Beim ersten Start sind die BKP-Hauptgruppen 0–9 als editierbarer Starterstamm vorhanden. Detaillierte BKP-Kataloge können aus Excel importiert werden. Die App liest das erste Tabellenblatt mit den Spalten `Nummer` und `Bezeichnung`; beim Import gibt es eine Vorschau, und fehlerhafte Zeilen werden nicht übernommen. Export erstellt `BKP-Stamm.xlsx`. Der BKP-Stamm liegt lokal im Browserprofil; für mehrere Computer den Stamm je Gerät importieren oder dieselbe Excel-Datei verwenden. Projektdateien enthalten ihren BKP-Snapshot.
 
 Die eingebauten Bezeichnungen der BKP-Hauptgruppen basieren auf dem öffentlich sichtbaren CRB-Auszug BKP 2017; der detaillierte Normkatalog ist nicht mitgeliefert. Für den vollständigen Firmenkatalog bitte die vorhandene/lizenzierte Excel-Datei importieren.
 
@@ -38,4 +38,4 @@ npm run build
 
 ## GitHub Pages
 
-Der Workflow `.github/workflows/deploy.yml` prüft den Code und baut die statische Website. In den Repository-Einstellungen muss unter **Settings → Pages → Build and deployment → Source** die Quelle **GitHub Actions** gewählt sein. Die Vite-Basis ist auf das Repository `/gu/` eingestellt. Die Code-Website selbst ist öffentlich erreichbar; die lokalen Projektinhalte werden davon getrennt in den Projektdateien gehalten.
+Der Workflow `.github/workflows/deploy.yml` prüft den Code und baut die statische Website. In den Repository-Einstellungen muss unter **Settings → Pages → Build and deployment → Source** die Quelle **GitHub Actions** gewählt sein. Zum manuellen Start den Workflow **Build and deploy GU Bauplanung** im GitHub-Actions-Tab öffnen und **Run workflow** wählen. Die Vite-Basis ist auf das Repository `/gu/` eingestellt. Die Code-Website selbst ist öffentlich erreichbar; die lokalen Projektinhalte werden davon getrennt in den Projektdateien gehalten.
