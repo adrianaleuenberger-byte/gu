@@ -1,12 +1,16 @@
 # Ausführungsstand: GU-Bauprojektplanung
 
 ## Status
-- **Aktuelle Phase:** Validierung / GitHub-Actions-Freigabe
+- **Aktuelle Phase:** Validierung / erneuter Testlauf
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Noch kein erfolgreicher Lint/Test/Build-Lauf nach den neuesten Korrekturen.
+- **Aktiver Blocker:** Noch kein erneuter erfolgreicher Lint/Test/Build-Lauf nach den neuesten Testkorrekturen.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Lint-Fehler aus dem gemeldeten Lauf wurden korrigiert: `createProject` wird im Formular verwendet statt ungenutzt zu bleiben; `createPdfBundle` liegt neu in `src/persistence/pdfBundle.ts`, ausserhalb der React-Komponente, damit Fast Refresh nur Komponenten exportiert. Der ZIP-Test importiert den Helper direkt. Änderungen liegen auf `main` (Fix-Commits `7c09812`, `dfdb26c`, `8ab56ec`). Bitte Workflow erneut ausführen und das nächste Ergebnis auswerten. T11 bleibt offen, bis Lint, Tests und Build grün sind und mindestens Chrome/Edge manuell geprüft wurden. GitHub Actions Liste zeigt den ersten alten Lauf weiter queued; Run-Workflow manuell starten, falls Push keinen Lauf triggert.
+Der vom Auftraggeber gesendete Vitest-Log meldete drei Ursachen. Korrekturen liegen auf `main` (Commit `487a6fd`):
+1. Excel-Test verwendete Header `Code`/`Name`, die der Import absichtlich als gültige Aliase akzeptiert; der Negativtest nutzt nun nicht unterstützte Header.
+2. Recent-Projects-Test speicherte Methoden-haltige Mock-Handles in fake-indexeddb und löste `DataCloneError` aus; Test verwendet nun einen serialisierbaren Handle-Platzhalter (nur `name`).
+3. React-Tests verwendeten kein explizites Cleanup, wodurch mehrere Renderings im selben Testfile kollidierten; `afterEach(cleanup)` ergänzt. CHF-Test akzeptiert Schweizer Apostroph-Varianten.
+Bitte Workflow erneut ausführen. Nächster Schritt: Resultate prüfen und weitere echte Fehler beheben. T11 bleibt offen, bis Lint, sämtliche Tests und Build grün sind; danach Browserprüfung Chrome/Edge.
 
 ## Aufgaben-Checkliste
 
