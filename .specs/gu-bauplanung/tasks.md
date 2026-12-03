@@ -1,19 +1,19 @@
 # Ausführungsstand: GU-Bauprojektplanung
 
 ## Status
-- **Aktuelle Phase:** Spezifikationsprüfung
+- **Aktuelle Phase:** Implementierung
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Freigabe von `.specs/gu-bauplanung/spec.md` und `.specs/gu-bauplanung/tasks.md` durch die anfragende Person erforderlich, bevor Anwendungscode geschrieben wird.
+- **Aktiver Blocker:** Keiner. Spezifikation wurde vom Auftraggeber freigegeben.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Das GitHub-Repository `adrianaleuenberger-byte/gu` war leer. Anforderungen wurden erhoben. Festgelegte Rahmenbedingungen: GitHub-hosted static browser app, keine Daten-Cloud/kein Login, Projektdatei mit eingebetteten PDFs auf lokalem/geteiltem Laufwerk, Chrome/Edge primär, Dateizugriff per Dateiauswahl, fünf zuletzt geöffnete Dateien je Browserprofil, keine gleichzeitige Bearbeitung derselben Datei, Rechnungsbeträge inkl. MWST ohne MWST-Berechnung. Nach Freigabe zuerst T1 (Toolchain/Grundgerüst) bearbeiten. Vor Umsetzung offene Spezifikationsdetails aus Review übernehmen.
+Spezifikation und Aufgabenliste wurden geprüft und freigegeben. Das GitHub-Repository `adrianaleuenberger-byte/gu` war anfänglich leer. Rahmenbedingungen: GitHub-hosted static browser app, keine Daten-Cloud/kein Login, Projektdatei mit eingebetteten PDFs auf lokalem/geteiltem Laufwerk, Chrome/Edge primär, Dateizugriff per Dateiauswahl, fünf zuletzt geöffnete Dateien je Browserprofil, keine gleichzeitige Bearbeitung derselben Datei, Rechnungsbeträge inkl. MWST ohne MWST-Berechnung. T0 ist abgeschlossen. Als Nächstes T1: React/TypeScript/Vite-Grundgerüst und Pages Build/Deployment anlegen. Node.js ist nur Build-Werkzeug in GitHub Actions/Entwicklungsumgebung, nicht auf Geschäftscomputern erforderlich.
 
 ## Aufgaben-Checkliste
 
 ### Vor Umsetzung
-- [ ] **T0:** Spezifikation und Aufgabenliste durch Auftraggeber prüfen/freigeben; offene Details und Änderungsvorschläge einarbeiten.
+- [x] **T0:** Spezifikation und Aufgabenliste durch Auftraggeber prüfen/freigeben; offene Details und Änderungsvorschläge einarbeiten.
 
-### Implementierung (erst nach T0)
+### Implementierung
 - [ ] **T1:** Statische React/TypeScript/Vite-App samt Tests, Linting und GitHub-Pages-Build/Deployment konfigurieren.
 - [ ] **T2:** Domänenmodelle und reine Berechnungen implementieren; Unit-Tests für BKP-, Kosten-, Rechnungs- und Summenlogik ergänzen.
 - [ ] **T3:** Versioniertes Projekt-Archivformat implementieren (JSON + PDF-Anhänge in ZIP); Roundtrip-Tests für Erstellen/Öffnen/Speichern.
