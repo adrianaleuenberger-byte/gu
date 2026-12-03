@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { createPdfBundle } from './AttachmentManager';
+import { createPdfBundle } from '../persistence/pdfBundle';
 import type { ProjectAttachmentData } from '../persistence/projectArchive';
 
 const bytes = new TextEncoder().encode('%PDF-1.7\nTest');
