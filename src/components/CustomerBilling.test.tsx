@@ -9,14 +9,15 @@ const invoices: CustomerInvoice[] = [
 ];
 
 describe('Kundenabrechnung', () => {
-  it('zeigt vereinbarten Betrag, Fakturierung und verhindert eine zweite Schlussrechnung', () => {
+  it('zeigt vereinbarten Betrag, Fakturierung und sperrt weitere Rechnungen nach Schlussrechnung', () => {
     render(<CustomerBilling contractCents={1_000_000} invoices={invoices} onChange={vi.fn()} />);
     expect(screen.getByRole('heading', { name: 'Vereinbart und fakturiert' })).toBeTruthy();
     expect(screen.getByText(/7’500/)).toBeTruthy();
     expect((screen.getByRole('button', { name: '+ Schlussrechnung' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: '+ Akonto 2' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('fügt eine weitere Akontorechnung hinzu', () => {
+  it('fügt eine weitere Akontorechnung hinzu, solange keine Schlussrechnung erfasst ist', () => {
     const onChange = vi.fn();
     const firstInvoice = invoices[0];
     if (!firstInvoice) throw new Error('Test-Rechnung fehlt.');
