@@ -1,0 +1,48 @@
+:root {
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  color: #172536;
+  background: #f3f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #172536;
+  --muted: #657487;
+  --line: #e1e7ed;
+  --blue: #1e5b85;
+  --green: #31977b;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, select, textarea { font: inherit; }
+.app-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 34px 0 24px; }
+.topbar { display: flex; align-items: center; gap: 14px; min-height: 56px; margin-bottom: 34px; }
+.brand-mark { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+.eyebrow { margin: 0 0 4px; color: #718094; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.topbar h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.025em; }
+.local-badge { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 9px 12px; border: 1px solid #dce9e3; border-radius: 999px; background: #f7fbf8; color: #426d5c; font-size: 12px; font-weight: 600; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #43a985; box-shadow: 0 0 0 3px #e1f2e9; }
+.welcome-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 12px 34px rgb(26 47 68 / 5%); }
+.welcome-copy { padding: 36px 40px 28px; border-bottom: 1px solid #edf1f4; background: linear-gradient(115deg, #fff 40%, #f6fafc 100%); }
+.welcome-copy h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 700; letter-spacing: -.04em; }
+.intro-copy { max-width: 640px; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.empty-state { display: grid; justify-items: center; padding: 54px 24px 58px; text-align: center; }
+.empty-icon { display: flex; width: 62px; height: 62px; align-items: center; justify-content: center; gap: 4px; margin-bottom: 18px; border: 1px solid #dbe7ed; border-radius: 17px; background: #f6fafc; }
+.empty-icon span { width: 7px; border-radius: 4px; background: #83a9bc; }
+.empty-icon span:nth-child(1) { height: 20px; }
+.empty-icon span:nth-child(2) { height: 30px; background: var(--green); }
+.empty-icon span:nth-child(3) { height: 24px; }
+.empty-state h3 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.empty-state p { max-width: 460px; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.empty-state .setup-note { margin-top: 15px; color: #8290a0; font-size: 12px; }
+.app-footer { display: flex; justify-content: space-between; gap: 12px; padding: 20px 4px 0; color: #8290a0; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .app-shell { width: min(100% - 28px, 1120px); padding-top: 18px; }
+  .topbar { margin-bottom: 22px; }
+  .local-badge { padding: 8px 10px; font-size: 0; }
+  .status-dot { width: 8px; height: 8px; }
+  .welcome-copy { padding: 28px 22px 24px; }
+  .empty-state { padding: 42px 20px 46px; }
+  .app-footer { flex-direction: column; }
+}

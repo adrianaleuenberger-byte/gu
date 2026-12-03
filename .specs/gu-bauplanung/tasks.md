@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Implementierung
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Keiner. Spezifikation wurde vom Auftraggeber freigegeben.
+- **Aktiver Blocker:** T1-Grundgerüst wurde auf `main` bereitgestellt; GitHub-Actions-Prüfung/Deployment ist noch nicht verifiziert.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation und Aufgabenliste wurden geprüft und freigegeben. Das GitHub-Repository `adrianaleuenberger-byte/gu` war anfänglich leer. Rahmenbedingungen: GitHub-hosted static browser app, keine Daten-Cloud/kein Login, Projektdatei mit eingebetteten PDFs auf lokalem/geteiltem Laufwerk, Chrome/Edge primär, Dateizugriff per Dateiauswahl, fünf zuletzt geöffnete Dateien je Browserprofil, keine gleichzeitige Bearbeitung derselben Datei, Rechnungsbeträge inkl. MWST ohne MWST-Berechnung. T0 ist abgeschlossen. Als Nächstes T1: React/TypeScript/Vite-Grundgerüst und Pages Build/Deployment anlegen. Node.js ist nur Build-Werkzeug in GitHub Actions/Entwicklungsumgebung, nicht auf Geschäftscomputern erforderlich.
+Spezifikation ist freigegeben. T0 abgeschlossen. T1-Code (React/TypeScript/Vite, Smoke-Test, ESLint und Pages-Workflow) liegt auf `main`. Noch zu verifizieren: Build/Test/Lint in GitHub Actions und Pages-Deployment. App ist derzeit bewusst nur ein visuelles Grundgerüst; keine Projektdaten werden geladen. Nächster Schritt nach erfolgreicher Prüfung: T1 als erledigt markieren, dann T2 (Domänenmodelle und reine Berechnungsfunktionen) beginnen.
 
 ## Aufgaben-Checkliste
 
