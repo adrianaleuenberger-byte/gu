@@ -4,11 +4,8 @@ import { clearRecentProjects, listRecentProjects, rememberProjectFile, removeRec
 import type { ProjectFileHandle } from './fileAccess';
 
 function makeHandle(name: string): ProjectFileHandle {
-  return {
-    name,
-    getFile: async () => new File([''], name),
-    createWritable: async () => ({ write: async () => undefined, close: async () => undefined }),
-  };
+  // IndexedDB's test double can structured-clone data, not native methods.
+  return { name } as unknown as ProjectFileHandle;
 }
 
 beforeEach(async () => {

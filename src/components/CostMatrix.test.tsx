@@ -1,7 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import CostMatrix from './CostMatrix';
 import type { ProjectBkp } from '../domain/models';
+
+afterEach(cleanup);
 
 const item: ProjectBkp = {
   bkpNumber: '211',

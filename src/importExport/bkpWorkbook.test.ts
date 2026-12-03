@@ -40,6 +40,6 @@ describe('BKP-Excel-Import und -Export', () => {
   });
 
   it('lehnt Tabellen ohne erwartete Spalten ab', () => {
-    expect(() => parseBkpWorkbook(workbookBytes([['Code', 'Name'], ['211', 'Werk']]))).toThrow(/Spalten/);
+    expect(() => parseBkpWorkbook(workbookBytes([['Kostenart', 'Titel'], ['211', 'Werk']]))).toThrow(/Spalten/);
   });
 });
