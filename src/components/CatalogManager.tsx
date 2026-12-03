@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createBkpWorkbook, parseBkpWorkbook, type BkpImportPreview } from '../importExport/bkpWorkbook';
 import type { BkpCatalogEntry } from '../domain/models';
 import { mergeBkpCatalog, replaceBkpCatalog } from '../persistence/catalogStore';
+import { toArrayBuffer } from '../persistence/blobUtils';
 
 interface CatalogManagerProps {
   open: boolean;
@@ -15,7 +16,7 @@ function newId(): string {
 }
 
 function downloadWorkbook(entries: BkpCatalogEntry[]) {
-  const blob = new Blob([createBkpWorkbook(entries)], {
+  const blob = new Blob([toArrayBuffer(createBkpWorkbook(entries))], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   });
   const url = URL.createObjectURL(blob);

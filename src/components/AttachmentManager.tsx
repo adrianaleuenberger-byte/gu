@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createPdfBundle } from '../persistence/pdfBundle';
+import { toArrayBuffer } from '../persistence/blobUtils';
 import type { ProjectBkp } from '../domain/models';
 import type { ProjectAttachmentData } from '../persistence/projectArchive';
 
@@ -48,7 +49,7 @@ export default function AttachmentManager({ bkpItems, attachments, onChange, onE
   };
 
   const openPdf = (attachment: ProjectAttachmentData) => {
-    const url = URL.createObjectURL(new Blob([attachment.bytes], { type: 'application/pdf' }));
+    const url = URL.createObjectURL(new Blob([toArrayBuffer(attachment.bytes)], { type: 'application/pdf' }));
     const opened = window.open(url, '_blank');
     if (!opened) onError('Das PDF-Fenster wurde blockiert. Erlaube Pop-ups für diese Anwendung.');
     else opened.opener = null;
