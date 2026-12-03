@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Validierung / GitHub-Actions-Freigabe
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Workflow run #1 ist weiterhin «Queued»; automatische Tests, Linting und Build sind nicht verifiziert. Die aktuelle Workflow-Version ist in `.github/workflows/deploy.yml` auf die aktuellen Actions aktualisiert und enthält `workflow_dispatch`.
+- **Aktiver Blocker:** Noch kein erfolgreicher Lint/Test/Build-Lauf nach den neuesten Korrekturen.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0–T10 sind implementiert. Letzter Code-/Dokumentationsstand liegt auf `main` (Commit `720037b` plus dieser Checkpoint). Der GitHub-Actions-Tab zeigt nur den ersten Workflow-Lauf, der als queued stehen bleibt; neue API-Pushes haben keinen weiteren Lauf ausgelöst. Zum Fortsetzen in GitHub **Actions → Build and deploy GU Bauplanung → Run workflow** manuell starten, in **Settings → Pages** als Quelle **GitHub Actions** setzen und danach Logs/Checks abrufen. Erst nach grünem Lauf T11 abhaken. Danach mindestens Chrome- und Edge-Manuelltest. Die App führt keine Daten-Uploads durch; Projektdaten bleiben in `.gu-projekt`-Dateien.
+Lint-Fehler aus dem gemeldeten Lauf wurden korrigiert: `createProject` wird im Formular verwendet statt ungenutzt zu bleiben; `createPdfBundle` liegt neu in `src/persistence/pdfBundle.ts`, ausserhalb der React-Komponente, damit Fast Refresh nur Komponenten exportiert. Der ZIP-Test importiert den Helper direkt. Änderungen liegen auf `main` (Fix-Commits `7c09812`, `dfdb26c`, `8ab56ec`). Bitte Workflow erneut ausführen und das nächste Ergebnis auswerten. T11 bleibt offen, bis Lint, Tests und Build grün sind und mindestens Chrome/Edge manuell geprüft wurden. GitHub Actions Liste zeigt den ersten alten Lauf weiter queued; Run-Workflow manuell starten, falls Push keinen Lauf triggert.
 
 ## Aufgaben-Checkliste
 
