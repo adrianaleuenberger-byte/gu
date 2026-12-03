@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Implementierung
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** GitHub Actions workflow run #1 (Grundgerüst) wurde als «Queued» angezeigt. Domain-Unit-Tests sind ergänzt, aber ihre Ausführung ist noch nicht bestätigt. Die GitHub-Pages-Quelle muss für Deployment auf «GitHub Actions» gesetzt sein.
+- **Aktiver Blocker:** GitHub Actions workflow run #1 bleibt «Queued». T1–T3-Tests sind ergänzt, ihre Ausführung ist noch nicht bestätigt. GitHub Pages muss für Deployment auf «GitHub Actions» konfiguriert sein.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0–T2 sind umgesetzt. T2 hat Datenmodelle in `src/domain/models.ts`, reine Berechnungen in `src/domain/calculations.ts` und Unit-Tests in `src/domain/calculations.test.ts` ergänzt. Geldwerte in den Domain-Typen werden als ganzzahlige Rappen (`Cents`) geführt, damit Differenzen exakt bleiben; UI-/Dateiformat kann sie als CHF-Beträge darstellen. Tests/Lint/Build sind mangels ausgeführter Actions noch nicht als grün bestätigt. Nächster Schritt T3: versioniertes ZIP-Projektarchiv mit JSON-Manifest und PDF-Bytes erstellen/lesen und Roundtrip testen.
+Spezifikation ist freigegeben. T0–T3 sind umgesetzt. T2-Domainmodelle/Berechnungen/Unit-Tests liegen in `src/domain/`. T3 hat `src/persistence/projectArchive.ts` samt Roundtrip-Tests ergänzt: `.gu-projekt` ist ein ZIP mit `manifest.json` und nummerierten PDF-Dateien in `attachments/`; unbekannte Formatversionen, beschädigte Manifeste und fehlende/ungültige PDFs werden abgewiesen. Geldwerte werden intern in ganzzahligen Rappen geführt. Tests/Lint/Build sind mangels ausgeführter Actions noch nicht als grün bestätigt. Nächster Schritt T4: Browser-Dateizugriff, Speichern und Konflikterkennung.
 
 ## Aufgaben-Checkliste
 
@@ -16,7 +16,7 @@ Spezifikation ist freigegeben. T0–T2 sind umgesetzt. T2 hat Datenmodelle in `s
 ### Implementierung
 - [x] **T1:** Statische React/TypeScript/Vite-App samt Tests, Linting und GitHub-Pages-Build/Deployment konfigurieren. (Konfiguration umgesetzt; CI-Ausführung noch ausstehend.)
 - [x] **T2:** Domänenmodelle und reine Berechnungen implementieren; Unit-Tests für BKP-, Kosten-, Rechnungs- und Summenlogik ergänzen. (Unit-Tests geschrieben; CI-Ausführung noch ausstehend.)
-- [ ] **T3:** Versioniertes Projekt-Archivformat implementieren (JSON + PDF-Anhänge in ZIP); Roundtrip-Tests für Erstellen/Öffnen/Speichern.
+- [x] **T3:** Versioniertes Projekt-Archivformat implementieren (JSON + PDF-Anhänge in ZIP); Roundtrip-Tests für Erstellen/Öffnen/Speichern. (Tests geschrieben; CI-Ausführung noch ausstehend.)
 - [ ] **T4:** Dateiauswahl, Speichern, Browserberechtigungen, Konflikterkennung und Fallback für nicht unterstützte Browser umsetzen.
 - [ ] **T5:** Fünf zuletzt geöffnete Projektdateien browserlokal persistieren, erneut öffnen und Einträge entfernen.
 - [ ] **T6:** BKP-Stammverwaltung mit Excel-Import/-Export, Vorschau und Validierung umsetzen.
