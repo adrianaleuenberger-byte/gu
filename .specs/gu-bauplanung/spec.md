@@ -1,7 +1,7 @@
 # Spezifikation: GU-Bauprojektplanung
 
 **Stand:** 3. Dezember 2026  
-**Status:** Zur Prüfung und Freigabe vor Beginn der Anwendungscode-Umsetzung  
+**Status:** Vom Auftraggeber freigegeben; Umsetzung läuft  
 **Zielgruppe:** GU-/TU-Bauunternehmen, mehrere Mitarbeitende, lokale Projektdaten
 
 ## 1. Übersicht und Ziele
@@ -29,25 +29,25 @@ Die aktive Projektdatei enthält die Projektdaten und angehängten PDFs. Mitarbe
 - **Frontend:** statische Single-Page-Anwendung mit React und TypeScript, gebaut mit Vite.
 - **Hosting:** GitHub Pages; Build und Deployment über GitHub Actions. Das Repository muss für die vorgesehene GitHub-Pages-Veröffentlichung geeignet konfiguriert werden. Die veröffentlichte App enthält keine Projektinhalte.
 - **Datenhaltung:** eine Projektdatei pro Projekt, als ZIP-Container mit eigener Dateiendung, z.B. `.gu-projekt`. Darin liegen ein versioniertes JSON-Manifest und die PDF-Anhänge. Kein Projektinhalt wird an GitHub oder einen anderen Server gesendet.
-- **Dateizugriff:** File System Access API in unterstützten Chromium-Browsern (primär Chrome und Edge) für Öffnen/Speichern. Falls nicht verfügbar, Fallback über Datei-Import und «Speichern unter»/Download; in diesem Fallback sind kürzlich geöffnete Dateien nur als Merkliste verfügbar und müssen erneut ausgewählt werden.
+- **Dateizugriff:** File System Access API in unterstützten Chromium-Browsern (primär Chrome und Edge) für Öffnen/Speichern. Falls nicht verfügbar, Fallback über Datei-Import und Download; in diesem Fallback sind zuletzt geöffnete Dateien nur als Merkliste verfügbar und müssen erneut ausgewählt werden.
 - **Zuletzt geöffnet:** maximal fünf Einträge im Browserprofil mittels IndexedDB (Datei-Handles, sofern verfügbar, plus Anzeigename und Zeitstempel). Beim Wiederöffnen Permission prüfen bzw. erneut anfragen; bei ungültigem Handle Dateiauswahl anbieten. Einträge können einzeln oder alle gelöscht werden.
 - **BKP-Stamm:** getrennt von Projekten als lokal importier-/exportierbare Excel-Datei; ein browserlokaler Arbeitsstamm kann zusätzlich zur App-Nutzung gespeichert werden. Keine Synchronisation zwischen verschiedenen Rechnern. Der Stamm kann in ein Projekt eingebettet werden, damit BKP-Bezeichnungen eines bestehenden Projekts stabil bleiben.
 - **PDF/ZIP:** PDF-Dateien werden im Projektcontainer eingebettet; einzelnes Öffnen via Browser-Blob-URL, Sammeldownload via ZIP.
 - **Keine Telemetrie/Analytics und keine externen Daten-APIs.** Nur die statischen App-Dateien werden beim Aufruf vom Hosting geladen.
 
 ### Mehrbenutzer- und Konfliktverhalten
-Alle Mitarbeitenden haben denselben Zugriff auf Dateien, die sie über ihre Dateiablage erreichen. Pro Projektdatei darf gleichzeitig nur eine Person Änderungen speichern. Vor dem Speichern wird geprüft, ob die Datei seit dem Öffnen verändert wurde (z.B. über Dateimetadaten und Inhalts-Hash). Wenn eine Änderung erkannt wird, wird Speichern blockiert oder eine klare Warnung mit Aufforderung zum erneuten Öffnen gezeigt; Änderungen werden nicht still überschrieben. Dies ist eine Konflikterkennung, keine netzwerkweite Sperre.
+Alle Mitarbeitenden haben denselben Zugriff auf Dateien, die sie über ihre Dateiablage erreichen. Pro Projektdatei darf gleichzeitig nur eine Person Änderungen speichern. Vor dem Speichern wird geprüft, ob die Datei seit dem Öffnen verändert wurde (SHA-256-Fingerprint). Wenn eine Änderung erkannt wird, wird Speichern blockiert und eine klare Warnung mit Aufforderung zum erneuten Öffnen gezeigt; Änderungen werden nicht still überschrieben. Dies ist eine Konflikterkennung, keine netzwerkweite Sperre.
 
 ## 3. Datenmodell und Berechnungen
 
-Geldwerte werden als Dezimalwerte in CHF gespeichert; Eingabe und Anzeige erfolgen inklusive MWST, ohne MWST-Aufschlüsselung oder MWST-Berechnung. Rundung auf Rappen.
+Geldwerte werden im Berechnungsmodell als ganzzahlige Rappen (CHF × 100) gespeichert, damit Differenzen exakt bleiben. Eingabe und Anzeige erfolgen inklusive MWST, ohne MWST-Aufschlüsselung oder MWST-Berechnung.
 
 ### 3.1 BKP-Stamm
 - BKP-Nummer (Text, damit führende Nullen/Untergliederungen erhalten bleiben)
 - Bezeichnung
 - Sortierschlüssel (standardmässig BKP-Nummer)
 
-Stamm bearbeiten, neu erfassen, löschen (mit Bestätigung und Schutz bei Projektverwendung), nach Nummer sortieren, Excel `.xlsx` importieren/exportieren. Importvorschau mit Validierung; fehlerhafte Zeilen dürfen nicht unbemerkt übernommen werden.
+Beim ersten Start ist ein kleiner Starterstamm mit den BKP-Hauptgruppen 0–9 vorhanden. Ein detaillierter Firmen-/Normkatalog ist nicht enthalten und kann als Excel importiert werden. Stamm bearbeiten, neu erfassen, löschen (mit Bestätigung und Schutz bei Projektverwendung), nach Nummer sortieren, Excel `.xlsx` importieren/exportieren. Importvorschau mit Validierung; fehlerhafte Zeilen dürfen nicht unbemerkt übernommen werden.
 
 ### 3.2 Projekt
 - Projektname (Pflicht), optionale Projekt-/Kundennummer, Kunde, Objektadresse, Notizen.
@@ -69,17 +69,17 @@ Berechnungen pro BKP und als Projekt-Summe:
 - **Rechnungsstatus:** Summe bezahlter und unbezahlter Rechnungen separat anzeigen.
 - **Abgerechnet:** manuelles Kennzeichen; keine automatische Steuerung durch den offenen Betrag.
 
-Übersicht standardmässig auf BKP-Zeilen mit mindestens einem erfassten Betrag bzw. einer Rechnung beschränkt. Leere BKPs können über «Alle BKP anzeigen» eingeblendet und einzeln manuell sichtbar gehalten werden. Sortierung nach BKP-Nummer.
+Übersicht standardmässig auf BKP-Zeilen mit mindestens einem erfassten Betrag bzw. einer Rechnung beschränkt. Leere BKPs können über «Alle BKP anzeigen» eingeblendet werden. Sortierung nach BKP-Nummer.
 
 ### 3.4 Kundenbeträge und Rechnungsstellung
 - Vereinbarter Kundenbetrag / Auftragsbestätigung inkl. MWST.
 - Kundenrechnungen als Liste mit Typ (Akonto oder Schlussrechnung), Rechnungsnummer, Datum und Betrag inkl. MWST.
-- Akonto-Rechnungen 1 bis n; höchstens eine Schlussrechnung, die auch nach Akontos geführt wird.
+- Akonto-Rechnungen 1 bis n; höchstens eine Schlussrechnung, die nach den Akontos folgt.
 - Kennzahlen: vereinbart, in Rechnung gestellt (Summe), Differenz/offen zur Fakturierung.
-- Kein Zahlungseingang-/Debitorenstatus in Version 1, sofern nicht während der Spezifikationsprüfung ergänzt.
+- Kein Zahlungseingang-/Debitorenstatus in Version 1.
 
 ### 3.5 Anhänge
-- PDFs können pro BKP (und optional projektweit) hinzugefügt, entfernt und einzeln geöffnet werden.
+- PDFs können pro BKP und projektweit hinzugefügt, entfernt und einzeln geöffnet werden.
 - Sammeldownload aller Projekt-PDFs als ZIP; Dateinamen enthalten Projekt und BKP, Kollisionen werden sicher aufgelöst.
 - Projektdatei enthält die Anhänge; Anhänge dürfen beim Öffnen/Speichern/Export nicht verloren gehen.
 
@@ -113,7 +113,7 @@ Berechnungen pro BKP und als Projekt-Summe:
 7. BKP-Stamm kann per Excel exportiert, verändert, mit Vorschau importiert und validiert werden.
 8. PDFs können einzeln geöffnet und gesammelt als ZIP exportiert werden.
 9. Geänderte Projektdatei wird vor dem Speichern erkannt; keine stille Überschreibung.
-10. Tests, Linting und Produktionsbuild laufen erfolgreich; manuelle Browserprüfung mindestens in Chrome und Edge.
+10. Tests, Linting, Produktionsbuild und manuelle Browserprüfung mindestens in Chrome und Edge.
 
 ## 7. Vorgeschlagene Implementierungsstruktur
 
