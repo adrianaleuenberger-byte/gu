@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
 :root {
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
   color: #172536;
   background: #f3f6f9;
   font-synthesis: none;
@@ -53,7 +51,6 @@ textarea {
   border-radius: 12px;
   background: var(--blue);
   color: #fff;
-  font-family: 'Manrope', sans-serif;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -70,7 +67,6 @@ textarea {
 
 .topbar h1 {
   margin: 0;
-  font-family: 'Manrope', sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -114,7 +110,6 @@ textarea {
 
 .welcome-copy h2 {
   margin: 0;
-  font-family: 'Manrope', sans-serif;
   font-size: clamp(24px, 4vw, 34px);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -169,7 +164,6 @@ textarea {
 
 .empty-state h3 {
   margin: 0;
-  font-family: 'Manrope', sans-serif;
   font-size: 18px;
   letter-spacing: -0.02em;
 }
