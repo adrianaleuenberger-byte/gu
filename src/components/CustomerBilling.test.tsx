@@ -1,0 +1,27 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import CustomerBilling from './CustomerBilling';
+import type { CustomerInvoice } from '../domain/models';
+
+const invoices: CustomerInvoice[] = [
+  { id: 'a1', kind: 'akonto', number: '100', date: '2026-01-01', amountCents: 250_000 },
+  { id: 'final', kind: 'schlussrechnung', number: '200', date: '2026-02-01', amountCents: 500_000 },
+];
+
+describe('Kundenabrechnung', () => {
+  it('zeigt vereinbarten Betrag, Fakturierung und verhindert eine zweite Schlussrechnung', () => {
+    render(<CustomerBilling contractCents={1_000_000} invoices={invoices} onChange={vi.fn()} />);
+    expect(screen.getByRole('heading', { name: 'Vereinbart und fakturiert' })).toBeTruthy();
+    expect(screen.getByText('CHF 7’500.00')).toBeTruthy();
+    expect(screen.getByRole('button', { name: '+ Schlussrechnung' })).toBeDisabled();
+  });
+
+  it('fügt eine weitere Akontorechnung hinzu', () => {
+    const onChange = vi.fn();
+    render(<CustomerBilling contractCents={1_000_000} invoices={[invoices[0]!]} onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: '+ Akonto 2' }));
+    expect(onChange).toHaveBeenCalledWith(1_000_000, expect.arrayContaining([
+      expect.objectContaining({ kind: 'akonto', amountCents: 0 }),
+    ]));
+  });
+});
