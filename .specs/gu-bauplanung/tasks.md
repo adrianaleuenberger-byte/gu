@@ -3,10 +3,10 @@
 ## Status
 - **Aktuelle Phase:** Validierung / GitHub-Actions-Freigabe
 - **Zuletzt aktualisiert:** 2026-12-03
-- **Aktiver Blocker:** Workflow run #1 ist im GitHub-Actions-Tab weiterhin «Queued»; automatische Tests, Linting und Build konnten nicht ausgeführt/verifiziert werden. Pages-Quelle ist nicht durch diese API konfigurierbar und muss in den Repository-Einstellungen auf «GitHub Actions» gesetzt sein.
+- **Aktiver Blocker:** Workflow run #1 ist weiterhin «Queued»; automatische Tests, Linting und Build sind nicht verifiziert. Die aktuelle Workflow-Version ist in `.github/workflows/deploy.yml` auf die aktuellen Actions aktualisiert und enthält `workflow_dispatch`.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Spezifikation ist freigegeben. T0–T10 sind implementiert. Die Spezifikation wurde an die tatsächliche Rappen-Speicherung und den kleinen BKP-Starterstamm angepasst. README beschreibt lokale Datenhaltung, Projektdateiformat, Konkurrenzbearbeitung, Fallback und Deployment. Die Anwendung ist auf `main`; Projektdateien/PDFs werden nicht an App-Server gesendet. Nächster Schritt T11: GitHub Actions manuell starten bzw. Freigabe/Aktivierung sicherstellen, Pages-Quelle `GitHub Actions` setzen, Tests/Lint/Build ausführen und allfällige Fehler korrigieren. Danach mindestens Chrome- und Edge-Manuelltest. Keine Tests als grün ausgeben, bis Run erfolgreich ist.
+Spezifikation ist freigegeben. T0–T10 sind implementiert. Letzter Code-/Dokumentationsstand liegt auf `main` (Commit `720037b` plus dieser Checkpoint). Der GitHub-Actions-Tab zeigt nur den ersten Workflow-Lauf, der als queued stehen bleibt; neue API-Pushes haben keinen weiteren Lauf ausgelöst. Zum Fortsetzen in GitHub **Actions → Build and deploy GU Bauplanung → Run workflow** manuell starten, in **Settings → Pages** als Quelle **GitHub Actions** setzen und danach Logs/Checks abrufen. Erst nach grünem Lauf T11 abhaken. Danach mindestens Chrome- und Edge-Manuelltest. Die App führt keine Daten-Uploads durch; Projektdaten bleiben in `.gu-projekt`-Dateien.
 
 ## Aufgaben-Checkliste
 
