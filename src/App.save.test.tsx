@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
 
 const mocks = vi.hoisted(() => ({
@@ -41,6 +41,10 @@ vi.mock('./persistence/recentProjects', () => ({
   rememberProjectFile: mocks.rememberProjectFile,
   removeRecentProject: mocks.removeRecentProject,
 }));
+
+afterEach(() => {
+  cleanup();
+});
 
 function startNewProject() {
   fireEvent.click(screen.getByRole('button', { name: 'Neues Projekt' }));
