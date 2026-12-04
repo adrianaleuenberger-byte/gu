@@ -49,6 +49,12 @@ function startNewProject() {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Projekt erstellen' }));
 }
 
+function clickHeaderSave() {
+  const headerActions = document.querySelector('.header-actions');
+  if (!headerActions) throw new Error('Projekt-Aktionen im Kopfbereich nicht gefunden.');
+  fireEvent.click(within(headerActions).getByRole('button', { name: 'Speichern' }));
+}
+
 describe('Speichern eines neuen Projekts', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -72,9 +78,9 @@ describe('Speichern eines neuen Projekts', () => {
     render(<App />);
     startNewProject();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
     await waitFor(() => expect(mocks.saveProjectFile).toHaveBeenCalledTimes(1));
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
     await waitFor(() => expect(mocks.saveProjectFile).toHaveBeenCalledTimes(2));
 
     expect(mocks.order).toEqual(['picker', 'archive', 'archive']);
@@ -86,7 +92,7 @@ describe('Speichern eines neuen Projekts', () => {
     render(<App />);
     startNewProject();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
 
     await waitFor(() => expect(screen.getByText('Speichern abgebrochen')).toBeTruthy());
     expect(mocks.createProjectArchive).not.toHaveBeenCalled();
@@ -100,7 +106,7 @@ describe('Speichern eines neuen Projekts', () => {
     render(<App />);
     startNewProject();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
 
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Dialogfehler'));
     expect(mocks.createProjectArchive).not.toHaveBeenCalled();
@@ -115,10 +121,10 @@ describe('Speichern eines neuen Projekts', () => {
     render(<App />);
     startNewProject();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Schreibfehler'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    clickHeaderSave();
     await waitFor(() => expect(mocks.saveProjectFile).toHaveBeenCalledTimes(2));
 
     expect(mocks.chooseProjectSaveTarget).toHaveBeenCalledTimes(1);
