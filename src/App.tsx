@@ -121,20 +121,32 @@ function App() {
     setError('');
     setSaveStatus('Speichern …');
     const nextProject = { ...project, updatedAt: new Date().toISOString() };
+    const isFirstSuccessfulSave = fileFingerprint === null;
     try {
-      const archive = await createProjectArchive(nextProject, attachments);
-      if (fileHandle) {
-        setFileFingerprint(await saveProjectFile(fileHandle, archive, fileFingerprint));
-      } else if (isNativeFileAccessSupported()) {
-        const target = await chooseProjectSaveTarget(safeProjectFileName(nextProject.name));
+      // Open the picker before any asynchronous archive work so the browser still
+      // associates it with this explicit click on the Save button.
+      let target = fileHandle;
+      if (!target && isNativeFileAccessSupported()) {
+        target = await chooseProjectSaveTarget(safeProjectFileName(nextProject.name));
         if (!target) { setSaveStatus('Speichern abgebrochen'); return; }
-        const fingerprint = await saveProjectFile(target, archive, null);
+        // Keep the selected destination for retries if archive creation or writing fails.
         setFileHandle(target);
-        setFileFingerprint(fingerprint);
+        setFileFingerprint(null);
         setFileName(target.name);
-        try { setRecentProjects(await rememberProjectFile(target, nextProject.id, nextProject.name)); }
-        catch { setError('Datei gespeichert, aber die Merkliste konnte nicht aktualisiert werden.'); }
-      } else downloadProjectFile(archive, safeProjectFileName(nextProject.name));
+      }
+
+      const archive = await createProjectArchive(nextProject, attachments);
+      if (target) {
+        const fingerprint = await saveProjectFile(target, archive, fileHandle ? fileFingerprint : null);
+        setFileFingerprint(fingerprint);
+        if (isFirstSuccessfulSave) {
+          try { setRecentProjects(await rememberProjectFile(target, nextProject.id, nextProject.name)); }
+          catch { setError('Datei gespeichert, aber die Merkliste konnte nicht aktualisiert werden.'); }
+        }
+      } else {
+        // This is only used when the browser does not support the native picker.
+        downloadProjectFile(archive, safeProjectFileName(nextProject.name));
+      }
       setProject(nextProject);
       setDirty(false);
       setSaveStatus('Gespeichert');

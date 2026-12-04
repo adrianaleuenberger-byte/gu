@@ -7,7 +7,8 @@ Browser-Anwendung zur Planung und Überwachung von GU-/TU-Bauprojekten. Sie wird
 - Die App hat kein Backend, keine Anmeldung und keine Telemetrie.
 - Projektdateien und PDFs werden nicht an GitHub oder einen App-Server übertragen.
 - Ein Projekt wird als einzelne `.gu-projekt`-Datei gespeichert. Technisch ist sie ein ZIP-Archiv mit versioniertem JSON-Manifest und PDF-Anhängen.
-- Öffnen und Speichern erfolgen nach ausdrücklicher Dateiauswahl/-freigabe im Browser. Unterstützte Chromium-Browser können lokale Dateien und zugängliche Netzwerk-/Laufwerksdateien verwenden. Ohne File System Access API kann die App über Datei-Upload öffnen und eine aktualisierte Kopie herunterladen.
+- In unterstützten Browsern erscheint beim ersten Speichern eines neuen Projekts ein Speicherort-Dialog («Speichern unter»). Danach speichert die App während der laufenden Sitzung direkt in dieselbe Datei. Wird der Dialog abgebrochen oder schlägt er fehl, bleiben die Änderungen erhalten; es wird nicht automatisch ein Download gestartet.
+- Unterstützte Chromium-Browser können lokale Dateien und zugängliche Netzwerk-/Laufwerksdateien verwenden. Ohne File System Access API kann die App über Datei-Upload öffnen und eine aktualisierte Kopie herunterladen. In diesem Fallback richtet sich der Speicherort nach den Download-Einstellungen des Browsers und kann nicht durch die App garantiert ausgewählt werden.
 - Pro Projektdatei soll nur eine Person gleichzeitig Änderungen speichern. Vor dem Speichern prüft die App die Datei auf Änderungen seit dem Öffnen und verhindert bei erkanntem Konflikt das stille Überschreiben. Das ist keine netzwerkweite Dateisperre.
 - Die Liste der fünf zuletzt geöffneten Dateien ist in IndexedDB des jeweiligen Browserprofils gespeichert. Sie wird nicht zwischen Geräten synchronisiert. Browserdaten zu löschen entfernt die Merkliste, nicht die Projektdateien.
 
