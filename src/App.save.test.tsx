@@ -54,7 +54,7 @@ function startNewProject() {
 }
 
 function clickHeaderSave() {
-  const headerActions = document.querySelector('.header-actions');
+  const headerActions = document.querySelector<HTMLElement>('.header-actions');
   if (!headerActions) throw new Error('Projekt-Aktionen im Kopfbereich nicht gefunden.');
   fireEvent.click(within(headerActions).getByRole('button', { name: 'Speichern' }));
 }
