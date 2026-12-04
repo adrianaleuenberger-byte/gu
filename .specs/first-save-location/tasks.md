@@ -1,19 +1,19 @@
 # Ausführungsstand: Speicherort beim ersten Speichern
 
 ## Status
-- **Aktuelle Phase:** Validierung
+- **Aktuelle Phase:** Fehlerdiagnose / Validierung
 - **Zuletzt aktualisiert:** 2026-12-04
-- **Aktiver Blocker:** Erneuter Build-/Testlauf nach dem TypeScript-Fix steht aus.
+- **Aktiver Blocker:** Der native Chrome-Speicherort-Dialog wird abgelehnt; bisher wurde der eigentliche Browserfehler verschleiert.
 
 ## Handoff-Notizen (zuerst lesen beim Fortsetzen)
-Implementierung, Regressionstests und README-Änderung sind auf `main` committed. `saveCurrentProject` startet den Speicherort-Dialog vor der Archiv-Erstellung, behält das ausgewählte Handle für Wiederholungsversuche und verwendet es für spätere Speichervorgänge. Picker-Abbruch bleibt ohne Download; Picker-Fehler zeigen die Fehlermeldung und erhalten ungespeicherte Änderungen. CI-Fehler wurden behoben: explizites `afterEach(cleanup)` verhindert alte App-Instanzen zwischen Testfällen; der Typfehler im Test-Selektor ist durch `document.querySelector<HTMLElement>(...)` korrigiert. Nächster Schritt: erneuten GitHub-Actions-Lauf für Tests, Linting und Produktionsbuild prüfen; danach Chrome-/Edge-Verhalten manuell prüfen, soweit die Umgebung dies ermöglicht.
+Der Auftraggeber bestätigte folgenden Ablauf: erster Speichervorgang wie «Speichern unter» mit Wahl eines neuen oder bestehenden Dateiziels; nach Auswahl schreiben alle weiteren Speichervorgänge in derselben Sitzung in genau diese Datei. Kein automatischer Download als Ausweichlösung. Die neueste Änderung vereinfacht die Optionen für `showSaveFilePicker` auf den vorgeschlagenen Dateinamen und gibt den ursprünglichen Browser-Fehler weiter. Nächster Schritt: Actions-Lauf prüfen; dann auf der Pages-App in Chrome den Dialog testen und, falls er weiter scheitert, den nun sichtbaren Fehlernamen/-text als konkrete Ursache behandeln.
 
 ## Aufgaben-Checkliste
 
-- [x] **T1:** Ersten Speicherort direkt aus der Speichern-Aktion auswählen; ausgewähltes Dateihandle für Speichern und Folgespeichern verwenden; Abbruch und Fehler korrekt behandeln (`src/App.tsx`).
-- [x] **T2:** Regressionstests für Picker-vor-Archiv-Reihenfolge, erneutes Speichern ohne zweiten Picker, Abbruch ohne Datei und Fehler mit erhaltenen Änderungen ergänzen (`src/App.save.test.tsx`). Tests bereinigen jetzt gerenderte App-Instanzen und der DOM-Selektor ist für TypeScript typisiert; Ausführung nach letztem Fix ausstehend.
-- [x] **T3:** README zum ersten «Speichern unter», Folgespeichern und Browser-Fallback aktualisieren.
-- [ ] **T4:** Tests, Linting und Produktionsbuild ausführen; Änderungen korrigieren und Chrome-/Edge-Verhalten manuell prüfen, soweit die Umgebung dies ermöglicht.
+- [x] **T1:** Speicherort-Dialog vor der Archiv-Erstellung öffnen und Dateihandle für Folgespeicherungen behalten (`src/App.tsx`).
+- [x] **T2:** Picker-Optionen minimieren und Ursache eines Chrome-Dialogfehlers sichtbar machen (`src/persistence/fileAccess.ts`).
+- [x] **T3:** Regressionstests für Auswahlreihenfolge, Folgespeichern, Abbruch und Fehler ergänzen (`src/App.save.test.tsx`, `src/persistence/fileAccess.test.ts`).
+- [ ] **T4:** Tests, Linting und Produktionsbuild ausführen; die veröffentlichte Chrome-App testen und anhand des konkreten Browserfehlers nachbessern.
 
 ## Checkpoint-Regel
 Nach jeder abgeschlossenen Aufgabe wird diese markiert und der Handoff-Abschnitt auf die nächste konkrete Datei bzw. Funktion aktualisiert. Verifikationsresultate werden hier festgehalten.

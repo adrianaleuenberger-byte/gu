@@ -64,6 +64,15 @@ function isAbortError(error: unknown): boolean {
   return typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === 'AbortError';
 }
 
+function describeBrowserError(error: unknown): string {
+  if (error && typeof error === 'object' && 'name' in error && 'message' in error) {
+    const name = String(error.name);
+    const message = String(error.message);
+    return message ? `${name}: ${message}` : name;
+  }
+  return String(error);
+}
+
 export function isNativeFileAccessSupported(): boolean {
   const currentWindow = pickerWindow();
   return Boolean(currentWindow?.showOpenFilePicker && currentWindow.showSaveFilePicker);
@@ -129,14 +138,15 @@ export async function chooseProjectSaveTarget(
   }
 
   try {
-    return await currentWindow.showSaveFilePicker({
-      suggestedName,
-      types: [projectFileType],
-      excludeAcceptAllOption: true,
-    });
+    // Keep the options minimal: the suggested name already includes the project extension.
+    // The browser can show its normal Save As dialog, including existing files.
+    return await currentWindow.showSaveFilePicker({ suggestedName });
   } catch (error) {
     if (isAbortError(error)) return null;
-    throw new FileAccessError('Es konnte kein Speicherort ausgewählt werden.', { cause: error });
+    throw new FileAccessError(
+      `Es konnte kein Speicherort ausgewählt werden. Browser-Fehler: ${describeBrowserError(error)}`,
+      { cause: error },
+    );
   }
 }
 

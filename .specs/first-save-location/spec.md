@@ -1,43 +1,45 @@
 # Spezifikation: Speicherort beim ersten Speichern
 
 **Stand:** 4. Dezember 2026  
-**Status:** Vom Auftraggeber freigegeben; umgesetzt auf `main`
+**Status:** Vom Auftraggeber freigegeben; Umsetzung auf `main`
 
 ## Übersicht und Ziel
 
-Beim ersten Speichern eines neu erstellten Projekts soll die Person – wie bei «Speichern unter» unter Windows – den lokalen Speicherort und Dateinamen selbst bestimmen können. Nach erfolgreichem Speichern bleibt die gewählte Datei für die laufende App-Sitzung als Ziel hinterlegt. Weitere Speichervorgänge schreiben direkt in diese Datei und öffnen keinen erneuten Speicherort-Dialog.
+Beim ersten Speichern eines neu erstellten Projekts soll die Person – wie bei «Speichern unter» unter Windows – den lokalen Speicherort und Dateinamen selbst bestimmen können. Nach erfolgreichem Speichern bleibt die gewählte Datei für die laufende App-Sitzung als Ziel hinterlegt. Weitere Speichervorgänge schreiben direkt in dieselbe Datei.
+
+## Gewünschtes Verhalten
+
+1. Beim ersten Speichern öffnet die App den Chrome-Speicherort-Dialog direkt als Reaktion auf den Klick auf «Speichern».
+2. Im Dialog kann die Person einen neuen Dateinamen/Ort wählen oder eine bestehende `.gu-projekt`-Datei auswählen und überschreiben.
+3. Nach erfolgreicher Auswahl verwendet die App dasselbe Dateiziel für alle weiteren Speicherungen in der laufenden Sitzung. Es entstehen keine neuen Kopien bei jedem Klick auf «Speichern».
+4. Wird der Dialog abgebrochen, wird nichts gespeichert; Änderungen bleiben erhalten.
+5. Lehnt Chrome den Dialog ab, zeigt die App zusätzlich zum verständlichen Hinweis den konkreten Browser-Fehler, damit die Ursache sichtbar ist. Es gibt keinen automatischen Download.
+6. Im ursprünglichen Save-Dialog wird nur ein vorgeschlagener Dateiname übergeben; die Endung `.gu-projekt` ist darin enthalten. Der Browser erhält keine unnötigen Filteroptionen.
+7. Projektdateien bleiben lokal; es wird kein Server-Upload ergänzt.
 
 ## Bestehende Architektur
 
-Die App ist eine statische React-/TypeScript-Anwendung. In unterstützten Browsern wird die File System Access API verwendet; sonst wird die Projektdatei als Download bereitgestellt. Der bestehende Aufruf `saveCurrentProject` wartete zuerst auf die asynchrone Archiv-Erstellung und öffnete erst danach den Speicherort-Dialog. Dadurch konnte die direkte Nutzeraktion für den Dialog verloren gehen.
-
-## Anforderungen
-
-1. Beim ersten Speichern eines neuen Projekts wird in unterstützten Browsern ein Speicherort-Dialog angezeigt. Der Aufruf des Dialogs erfolgt direkt aus der Speichern-Aktion und vor anderen asynchronen Arbeiten.
-2. Nach erfolgreicher Auswahl wird die Projektdatei am ausgewählten Ort gespeichert. Das Dateihandle wird für die aktive Sitzung behalten; nachfolgende Speichervorgänge schreiben ohne erneute Auswahl in dieselbe Datei.
-3. Wird der Dialog von der Person abgebrochen, wird nichts gespeichert. Das Projekt und alle ungespeicherten Änderungen bleiben erhalten; der Abbruch wird nicht als Speicherfehler behandelt.
-4. Schlägt der Speicherort-Dialog aus einem anderen Grund fehl, wird eine verständliche Fehlermeldung angezeigt. Es wird nicht automatisch auf einen Download ausgewichen; ungespeicherte Änderungen bleiben für einen erneuten Versuch erhalten.
-5. Wird nach Auswahl des Speicherorts das Schreiben selbst nicht abgeschlossen, bleiben die Änderungen erhalten. Das ausgewählte Dateiziel soll für einen erneuten Speicherversuch in derselben Sitzung verfügbar bleiben.
-6. In Browsern ohne File System Access API bleibt der vorhandene Download-Fallback bestehen. Ob dieser Browser einen Speicherort-Dialog anzeigt, hängt von den Download-Einstellungen des Browsers ab; eine explizite Ortsauswahl kann dort nicht garantiert werden.
-7. Projektdateien und Projektdaten werden weiterhin ausschliesslich lokal gespeichert; es wird kein Server-Upload ergänzt.
+Die App ist eine statische React-/TypeScript-Anwendung. In Chrome wird die File System Access API verwendet. Ein Datei-Handle erlaubt das spätere Schreiben in dieselbe Datei. Der vorangehende Build-/Deployment-Fehler ist behoben; der verbleibende Fehler entsteht im Browser-Speicherort-Dialog. Bisher wurde dessen Originalfehler durch eine generische Meldung ersetzt.
 
 ## Betroffene Dateien
 
-- `src/App.tsx` — Reihenfolge der ersten Speicherauswahl und Archiv-Erstellung; Dateihandle für Folgespeicherungen verwenden.
-- `src/App.save.test.tsx` — Regressionstests für Reihenfolge, Folgespeicherung, Abbruch und Dialogfehler.
-- `README.md` — Verhalten beim ersten Speichern und Einschränkung des Browser-Fallbacks dokumentieren.
+- `src/App.tsx` — Aufruf des Speicherort-Dialogs vor Archiv-Erstellung und Aufbewahrung des Dateihandles.
+- `src/persistence/fileAccess.ts` — minimaler Dialogaufruf und Anzeige des ursprünglichen Browser-Fehlers.
+- `src/persistence/fileAccess.test.ts` — Test für Picker-Optionen und Fehlerdetails.
+- `src/App.save.test.tsx` — Regressionstests für Reihenfolge, Folgespeicherung, Abbruch und Fehler.
+- `README.md` — Verhalten des Speicherns dokumentieren.
 
 ## Akzeptanz- und Verifikationskriterien
 
-- Beim ersten Speichern wird der native Speicherort-Dialog vor dem Erstellen des Projektarchivs aufgerufen.
-- Nach erfolgreichem ersten Speichern öffnet ein weiterer Speichervorgang keinen zweiten Speicherort-Dialog und aktualisiert die gewählte Datei.
-- Ein abgebrochener Dialog erzeugt weder eine Datei noch einen Fehler; Änderungen bleiben offen.
-- Ein anderer Dialogfehler löst keinen Download-Fallback aus, zeigt eine verständliche Meldung und lässt Änderungen ungespeichert.
-- Nach Fehler beim Schreiben kann die Person mit den erhaltenen Änderungen erneut speichern.
-- `npm test`, `npm run lint` und `npm run build` bestehen. Manuelle Prüfung in Chrome und Edge bestätigt die Auswahl beim ersten Speichern und direktes Überschreiben bei Folgespeicherungen.
+- Der erste Klick auf «Speichern» öffnet den Chrome-Speicherort-Dialog mit vorgeschlagenem Namen `Projektname.gu-projekt`.
+- Bestehende Projektdateien können im Dialog ausgewählt und bestätigt überschrieben werden.
+- Nach erfolgreichem Speichern überschreibt der nächste Klick auf «Speichern» dieselbe Datei.
+- Picker-Abbruch lässt Projekt und Änderungen unverändert.
+- Ein echter Picker-Fehler zeigt seinen Browser-Namen und die konkrete Meldung statt nur eines generischen Texts.
+- `npm test`, `npm run lint` und `npm run build` bestehen; anschliessend manueller Test in Chrome über die GitHub-Pages-URL.
 
 ## Einschränkungen / Nicht-Ziele
 
-- Kein Ersatz für eine native Desktop-Anwendung und keine Garantie für einen systemeigenen Speicherort-Dialog in Browsern ohne File System Access API.
-- Keine stille Speicherung nach Dialogabbruch oder Dialogfehler.
-- Keine Änderung am Projektarchivformat, an Konflikterkennung oder an den Browser-Berechtigungen bereits geöffneter Dateien.
+- Kein automatischer Download, wenn der Chrome-Speicherort-Dialog abgelehnt wird.
+- Keine Server- oder Cloud-Speicherung.
+- Keine Änderung am Projektarchivformat oder an der Konflikterkennung bereits geöffneter Dateien.
