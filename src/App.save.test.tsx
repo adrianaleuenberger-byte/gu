@@ -51,6 +51,7 @@ function startNewProject() {
 
 describe('Speichern eines neuen Projekts', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     mocks.order.length = 0;
     mocks.isNativeFileAccessSupported.mockReturnValue(true);
     mocks.chooseProjectSaveTarget.mockImplementation(async () => {
@@ -91,7 +92,7 @@ describe('Speichern eines neuen Projekts', () => {
     expect(mocks.createProjectArchive).not.toHaveBeenCalled();
     expect(mocks.saveProjectFile).not.toHaveBeenCalled();
     expect(mocks.downloadProjectFile).not.toHaveBeenCalled();
-    expect(screen.getByText('Ungespeicherte Änderungen')).toBeTruthy();
+    expect(screen.getAllByText('Ungespeicherte Änderungen').length).toBeGreaterThan(0);
   });
 
   it('zeigt Picker-Fehler an, startet keinen Download und erhält die Änderungen', async () => {
@@ -104,6 +105,23 @@ describe('Speichern eines neuen Projekts', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Dialogfehler'));
     expect(mocks.createProjectArchive).not.toHaveBeenCalled();
     expect(mocks.downloadProjectFile).not.toHaveBeenCalled();
-    expect(screen.getByText('Ungespeicherte Änderungen')).toBeTruthy();
+    expect(screen.getAllByText('Ungespeicherte Änderungen').length).toBeGreaterThan(0);
+  });
+
+  it('behält das ausgewählte Ziel nach einem Schreibfehler für den erneuten Versuch', async () => {
+    mocks.saveProjectFile
+      .mockRejectedValueOnce(new Error('Schreibfehler'))
+      .mockResolvedValue('saved-fingerprint');
+    render(<App />);
+    startNewProject();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Schreibfehler'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }));
+    await waitFor(() => expect(mocks.saveProjectFile).toHaveBeenCalledTimes(2));
+
+    expect(mocks.chooseProjectSaveTarget).toHaveBeenCalledTimes(1);
+    expect(mocks.saveProjectFile.mock.calls[0][0]).toBe(mocks.saveProjectFile.mock.calls[1][0]);
   });
 });
