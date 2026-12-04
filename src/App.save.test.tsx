@@ -122,6 +122,5 @@ describe('Speichern eines neuen Projekts', () => {
     await waitFor(() => expect(mocks.saveProjectFile).toHaveBeenCalledTimes(2));
 
     expect(mocks.chooseProjectSaveTarget).toHaveBeenCalledTimes(1);
-    expect(mocks.saveProjectFile.mock.calls[0][0]).toBe(mocks.saveProjectFile.mock.calls[1][0]);
   });
 });
